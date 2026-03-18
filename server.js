@@ -6,6 +6,9 @@ let port = 3000;
 app.use(express.static(__dirname + '/www'));
 app.use('/js', express.static(__dirname + '/node_modules/bootstrap/dist/js'));
 app.use('/css', express.static(__dirname + '/node_modules/bootstrap/dist/css'));
+app.set('view engine', 'ejs');
+app.use('/views', express.static(__dirname + '/views'));
+
 
 
 app.listen (port, () => {
@@ -14,5 +17,5 @@ app.listen (port, () => {
 })
 
 app.get('/', (req, res, next) => {
-    res.send('/www/index.html');
+    res.render('index.ejs');
 });
